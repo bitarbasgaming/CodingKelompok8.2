@@ -37,12 +37,11 @@ kartu anggota pada halaman utama.
 portfolio-kelompok/
 |
 |-- index.html
-|-- profile1.jpg
-|-- profile2.jpg
-|-- profile3.jpg
-|-- profile4.jpg
-|-- profile5.jpg
-|-- README.txt
+|-- Readmi.txt
+|-- img/
+|   |-- testimg.jpg
+|-- audio/
+    |-- backsound.wav
 
 
 4. PENJELASAN FITUR WEBSITE
@@ -75,7 +74,20 @@ Informasi yang ditampilkan:
 - Keahlian
 - Hasil project
 
-C. TOMBOL KEMBALI
+C. BACKSOUND (MUSIK LATAR)
+
+Website memiliki musik latar yang diputar
+berulang (loop) dari file audio/backsound.wav.
+
+- Tombol "Musik: On/Off" ada di navbar
+  untuk menyalakan dan mematikan musik.
+- Musik mulai saat pengunjung mengeklik
+  halaman pertama kali, karena browser
+  memblokir audio otomatis tanpa interaksi.
+- Volume awal 40% (bisa diubah lewat
+  bgMusic.volume di JavaScript).
+
+D. TOMBOL KEMBALI
 
 Tombol kembali digunakan untuk
 kembali ke halaman utama dan memilih
@@ -123,6 +135,9 @@ Beberapa fungsi JavaScript:
 - home()
   Mengembalikan tampilan ke halaman utama.
 
+- toggleMusic()
+  Menyalakan atau mematikan backsound.
+
 
 6. CARA MENGGANTI DATA ANGGOTA
 
@@ -147,19 +162,32 @@ Kemudian ubah informasi berikut:
 
 7. CARA MENAMBAHKAN FOTO
 
-Masukkan foto ke dalam folder yang sama
-dengan file index.html.
+Masukkan foto ke dalam folder img.
 
-Gunakan nama file berikut:
+Saat ini semua anggota memakai foto
+sample: img/testimg.jpg
 
-profile1.jpg = Foto anggota 1
-profile2.jpg = Foto anggota 2
-profile3.jpg = Foto anggota 3
-profile4.jpg = Foto anggota 4
-profile5.jpg = Foto anggota 5
+Untuk foto sendiri, simpan file di folder img
+(misal img/profile1.jpg), lalu ubah nilai
+photo di JavaScript, contoh:
+
+photo: "img/profile1.jpg"
 
 Pastikan nama file sesuai dengan
 nama yang tertulis di JavaScript.
+
+
+7B. CARA MENGGANTI BACKSOUND
+
+File audio/backsound.wav adalah sample
+musik ambient buatan sendiri (tanpa hak cipta).
+
+Untuk mengganti, taruh file audio baru
+(mp3/wav/ogg) di folder audio, lalu ubah
+atribut src pada tag <audio id="bgMusic">
+di index.html, contoh:
+
+src="audio/musik-baru.mp3"
 
 
 8. CARA MENJALANKAN WEBSITE
