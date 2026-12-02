@@ -7,6 +7,9 @@
 <title>MyGroup Portfolio</title>
 
 <style>
+/* ===== CSS: mengatur tampilan website ===== */
+
+/* Pengaturan umum: hapus jarak bawaan browser, pilih jenis huruf */
 * {
     margin: 0;
     padding: 0;
@@ -15,12 +18,13 @@
     scroll-behavior: smooth;
 }
 
+/* Warna latar belakang (biru gelap) dan warna tulisan (putih) */
 body {
     background: #0f172a;
     color: white;
 }
 
-/* NAVBAR */
+/* NAVBAR: bar judul di bagian atas, isinya sejajar kiri-kanan (flex) */
 nav {
     background: #1e293b;
     padding: 20px 8%;
@@ -37,7 +41,7 @@ nav a {
     color: white;
     text-decoration: none;
 }
-/* HALAMAN UTAMA */
+/* HALAMAN UTAMA: judul di tengah */
 .header {
     text-align: center;
     padding: 60px 20px 30px;
@@ -48,6 +52,7 @@ nav a {
     margin-bottom: 10px;
 }
 
+/* Wadah kartu: grid membuat kartu tersusun rapi dan menyesuaikan lebar layar */
 .container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -55,6 +60,7 @@ nav a {
     padding: 30px 8% 70px;
 }
 
+/* Kartu biodata tiap anggota */
 .card {
     background: #1e293b;
     padding: 25px;
@@ -65,12 +71,14 @@ nav a {
     cursor: pointer;
 }
 
+/* Efek hover: kartu naik dan bersinar saat disentuh mouse */
 .card:hover {
     transform: translateY(-10px);
     border-color: #38bdf8;
     box-shadow: 0 0 20px #38bdf8;
 }
 
+/* Foto profil di kartu, dibuat bulat (border-radius 50%) */
 .profile {
     width: 130px;
     height: 130px;
@@ -96,11 +104,12 @@ nav a {
     color: #38bdf8;
 }
 
-/* HALAMAN PORTOFOLIO */
+/* HALAMAN PORTOFOLIO: awalnya disembunyikan, muncul saat kartu diklik */
 #detail {
     display: none;
 }
 
+/* Tombol kembali */
 .back {
     display: inline-block;
     margin: 25px 8%;
@@ -113,6 +122,7 @@ nav a {
     cursor: pointer;
 }
 
+/* Bagian atas halaman portofolio: foto, nama, deskripsi */
 .hero {
     text-align: center;
     padding: 40px 20px;
@@ -138,6 +148,7 @@ nav a {
     line-height: 1.7;
 }
 
+/* Kotak-kotak isi portofolio: biodata, keahlian, project */
 .detail-content {
     padding: 20px 8% 70px;
 }
@@ -160,7 +171,7 @@ nav a {
     line-height: 1.8;
 }
 
-/* FOOTER */
+/* FOOTER: bagian paling bawah */
 footer {
     background: #020617;
     text-align: center;
@@ -168,6 +179,7 @@ footer {
     color: #94a3b8;
 }
 
+/* RESPONSIF: aturan khusus untuk layar kecil (HP) */
 @media(max-width: 600px) {
     nav {
         padding: 18px 5%;
@@ -182,16 +194,18 @@ footer {
 
 <body>
 
-<!-- NAVBAR -->
+<!-- ===== HTML: struktur dan isi website ===== -->
+
+<!-- NAVBAR: judul website dan tombol Home -->
 <nav>
     <h2>MyGroup</h2>
     <a href="#" onclick="home()">Home</a>
 </nav>
 
-<!-- BACKSOUND -->
+<!-- BACKSOUND: musik latar. controls = tombol play/pause, loop = diulang terus -->
 <audio controls loop src="audio/backsound.wav"></audio>
 
-<!-- HALAMAN UTAMA -->
+<!-- HALAMAN UTAMA: judul + daftar kartu anggota -->
 <div id="homePage">
 
     <div class="header">
@@ -199,17 +213,19 @@ footer {
         <p>Kenali kami dan lihat hasil karya masing-masing!</p>
     </div>
 
+    <!-- Kosong dulu, kartu anggota diisi oleh JavaScript di bawah -->
     <div class="container" id="memberList"></div>
 
 </div>
 
-<!-- HALAMAN DETAIL -->
+<!-- HALAMAN DETAIL: portofolio satu anggota (isinya diisi oleh JavaScript) -->
 <div id="detail">
 
     <button class="back" onclick="home()">
         ← Kembali
     </button>
 
+    <!-- Foto, nama, pekerjaan, dan deskripsi -->
     <div class="hero">
         <img id="detailPhoto" src="./img/testimg.jpg" alt="Foto profil">
 
@@ -220,6 +236,7 @@ footer {
         <p id="detailDescription"></p>
     </div>
 
+    <!-- Tiga kotak: Biodata, Keahlian, Portfolio -->
     <div class="detail-content">
 
         <div class="detail-card">
@@ -241,14 +258,17 @@ footer {
 
 </div>
 
-<!-- FOOTER -->
+<!-- FOOTER: hak cipta -->
 <footer>
     © 2026 MyGroup | Portfolio Kelompok
 </footer>
 
 <script>
 
-// DATA ANGGOTA
+// ===== JavaScript: membuat website interaktif =====
+
+// DATA ANGGOTA: disimpan dalam array. Tiap anggota adalah satu objek { ... }
+// Untuk mengganti data, ubah tulisan di dalam tanda kutip
 const members = [
     {
         name: "Nama Lengkap 1",
@@ -312,6 +332,7 @@ const members = [
 ];
 
 // MENAMPILKAN 5 ANGGOTA
+// forEach = ulangi untuk setiap anggota, lalu buat kartunya di halaman utama
 const memberList = document.getElementById("memberList");
 
 members.forEach((member, index) => {
@@ -333,12 +354,16 @@ members.forEach((member, index) => {
 });
 
 // MEMBUKA PORTFOLIO
+// Dipanggil saat kartu diklik. index = nomor anggota (0 sampai 4)
 function openMember(index) {
 
     const member = members[index];
 
+    // Sembunyikan halaman utama, tampilkan halaman detail
     document.getElementById("homePage").style.display = "none";
     document.getElementById("detail").style.display = "block";
+
+    // Isi halaman detail dengan data anggota yang dipilih
 
     document.getElementById("detailPhoto").src = member.photo;
     document.getElementById("detailName").textContent = member.name;
@@ -358,10 +383,12 @@ function openMember(index) {
     document.getElementById("detailProjects").innerHTML =
         member.projects.map(project => `<p>• ${project}</p>`).join("");
 
+    // Pindah ke bagian paling atas halaman
     window.scrollTo(0, 0);
 }
 
 // KEMBALI KE HOME
+// Kebalikan openMember: tampilkan halaman utama, sembunyikan halaman detail
 function home() {
 
     document.getElementById("homePage").style.display = "block";
