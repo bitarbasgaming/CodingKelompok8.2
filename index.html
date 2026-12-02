@@ -41,6 +41,18 @@ nav a {
     color: white;
     text-decoration: none;
 }
+/* Tombol musik On/Off di navbar */
+#musicBtn {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 8px 14px;
+    margin-right: 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
 /* HALAMAN UTAMA: judul di tengah */
 .header {
     text-align: center;
@@ -199,11 +211,14 @@ footer {
 <!-- NAVBAR: judul website dan tombol Home -->
 <nav>
     <h2>MyGroup</h2>
-    <a href="#" onclick="home()">Home</a>
+    <div>
+        <button id="musicBtn" onclick="toggleMusic()">Musik: Off</button>
+        <a href="#" onclick="home()">Home</a>
+    </div>
 </nav>
 
-<!-- BACKSOUND: musik latar. controls = tombol play/pause, loop = diulang terus -->
-<audio controls loop src="audio/backsound.wav"></audio>
+<!-- BACKSOUND: musik latar, tanpa player. Dinyalakan lewat tombol Musik di navbar -->
+<audio id="bgMusic" src="audio/backsound.wav" loop></audio>
 
 <!-- HALAMAN UTAMA: judul + daftar kartu anggota -->
 <div id="homePage">
@@ -385,6 +400,21 @@ function openMember(index) {
 
     // Pindah ke bagian paling atas halaman
     window.scrollTo(0, 0);
+}
+
+// MUSIK ON/OFF
+// Dipanggil saat tombol Musik diklik: kalau mati dinyalakan, kalau nyala dimatikan
+function toggleMusic() {
+    const musik = document.getElementById("bgMusic");
+    const tombol = document.getElementById("musicBtn");
+
+    if (musik.paused) {
+        musik.play();
+        tombol.textContent = "Musik: On";
+    } else {
+        musik.pause();
+        tombol.textContent = "Musik: Off";
+    }
 }
 
 // KEMBALI KE HOME

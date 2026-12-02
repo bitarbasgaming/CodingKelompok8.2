@@ -77,20 +77,22 @@ Informasi yang ditampilkan:
 C. BACKSOUND (MUSIK LATAR)
 
 Website memiliki musik latar dari file
-audio/backsound.wav yang diputar berulang (loop).
+audio/backsound.wav.
 
-Musik dikontrol lewat player bawaan browser
-(tombol play/pause dan volume), menggunakan
-tag HTML:
+Musik hanya punya tombol On/Off di navbar
+(tombol "Musik: Off" / "Musik: On").
+Tidak ada player bawaan browser.
 
-<audio controls loop src="audio/backsound.wav">
+Tag HTML yang dipakai:
 
-- controls = menampilkan tombol play/pause
-- loop     = musik diulang terus
-- src      = lokasi file audio
+<audio id="bgMusic" src="audio/backsound.wav" loop>
+
+- id   = nama agar bisa dipanggil JavaScript
+- src  = lokasi file audio
+- loop = musik diulang terus sampai dimatikan
 
 Musik tidak menyala otomatis. Pengunjung
-menekan tombol play sendiri.
+menekan tombol Musik sendiri.
 
 D. TOMBOL KEMBALI
 
@@ -139,6 +141,10 @@ Beberapa fungsi JavaScript:
 
 - home()
   Mengembalikan tampilan ke halaman utama.
+
+- toggleMusic()
+  Menyalakan atau mematikan musik
+  (kalau mati jadi nyala, kalau nyala jadi mati).
 
 
 6. CARA MENGGANTI DATA ANGGOTA
