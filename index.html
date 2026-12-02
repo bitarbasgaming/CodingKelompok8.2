@@ -37,24 +37,6 @@ nav a {
     color: white;
     text-decoration: none;
 }
-.nav-right {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-#musicBtn {
-    background: #0f172a;
-    color: #38bdf8;
-    border: 1px solid #38bdf8;
-    padding: 6px 14px;
-    border-radius: 20px;
-    cursor: pointer;
-}
-#musicBtn:hover {
-    background: #38bdf8;
-    color: #0f172a;
-}
-
 /* HALAMAN UTAMA */
 .header {
     text-align: center;
@@ -203,14 +185,11 @@ footer {
 <!-- NAVBAR -->
 <nav>
     <h2>MyGroup</h2>
-    <div class="nav-right">
-        <button id="musicBtn" onclick="toggleMusic()">🔇 Musik: Off</button>
-        <a href="#" onclick="home()">Home</a>
-    </div>
+    <a href="#" onclick="home()">Home</a>
 </nav>
 
 <!-- BACKSOUND -->
-<audio id="bgMusic" src="audio/backsound.wav" loop preload="auto"></audio>
+<audio controls loop src="audio/backsound.wav"></audio>
 
 <!-- HALAMAN UTAMA -->
 <div id="homePage">
@@ -381,31 +360,6 @@ function openMember(index) {
 
     window.scrollTo(0, 0);
 }
-
-// BACKSOUND
-const bgMusic = document.getElementById("bgMusic");
-const musicBtn = document.getElementById("musicBtn");
-bgMusic.volume = 0.4;
-function updateMusicBtn() {
-    musicBtn.textContent = bgMusic.paused ? "🔇 Musik: Off" : "🔊 Musik: On";
-}
-function toggleMusic() {
-    if (bgMusic.paused) {
-        bgMusic.play().then(updateMusicBtn).catch(updateMusicBtn);
-    } else {
-        bgMusic.pause();
-        updateMusicBtn();
-    }
-}
-// Browser memblokir autoplay, jadi musik dicoba mulai saat klik pertama
-document.addEventListener("click", function startOnce(e) {
-    if (e.target.closest("#musicBtn")) {
-        document.removeEventListener("click", startOnce);
-        return;
-    }
-    bgMusic.play().then(updateMusicBtn).catch(() => {});
-    document.removeEventListener("click", startOnce);
-});
 
 // KEMBALI KE HOME
 function home() {
