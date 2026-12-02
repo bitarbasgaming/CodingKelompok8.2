@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyGroup Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    background: #1e293b;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* HALAMAN UTAMA */
+.header {
+    text-align: center;
+    padding: 60px 20px 30px;
+}
+
+.header h1 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    padding: 30px 8% 70px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #334155;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px #38bdf8;
+}
+
+.profile {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #38bdf8;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #cbd5e1;
+    margin: 8px 0;
+}
+
+.card span {
+    display: inline-block;
+    margin-top: 15px;
+    color: #38bdf8;
+}
+
+/* HALAMAN PORTOFOLIO */
+#detail {
+    display: none;
+}
+
+.back {
+    display: inline-block;
+    margin: 25px 8%;
+    padding: 12px 20px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #38bdf8;
+    box-shadow: 0 0 25px #38bdf8;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.detail-content {
+    padding: 20px 8% 70px;
+}
+
+.detail-card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border-left: 4px solid #38bdf8;
+}
+
+.detail-card h2 {
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.detail-card p {
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+    background: #020617;
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+}
+
+@media(max-width: 600px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    .container {
+        padding: 25px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>MyGroup</h2>
+    <a href="#" onclick="home()">Home</a>
+</nav>
+
+<!-- HALAMAN UTAMA -->
+<div id="homePage">
+
+    <div class="header">
+        <h1>Website Portfolio Kelompok</h1>
+        <p>Kenali kami dan lihat hasil karya masing-masing!</p>
+    </div>
+
+    <div class="container" id="memberList"></div>
+
+</div>
+
+<!-- HALAMAN DETAIL -->
+<div id="detail">
+
+    <button class="back" onclick="home()">
+        ← Kembali
+    </button>
+
+    <div class="hero">
+        <img id="detailPhoto" src="./img/testimg.jpg" alt="Foto profil">
+
+        <h1 id="detailName"></h1>
+
+        <p id="detailRole"></p>
+
+        <p id="detailDescription"></p>
+    </div>
+
+    <div class="detail-content">
+
+        <div class="detail-card">
+            <h2>Biodata</h2>
+            <div id="detailBio"></div>
+        </div>
+
+        <div class="detail-card">
+            <h2>Keahlian</h2>
+            <div id="detailSkills"></div>
+        </div>
+
+        <div class="detail-card">
+            <h2>Portfolio</h2>
+            <div id="detailProjects"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 MyGroup | Portfolio Kelompok
+</footer>
+
+<script>
+
+// DATA ANGGOTA
+const members = [
+    {
+        name: "Nama Lengkap 1",
+        photo: "img/testimg.jpg",
+        role: "Pelajar | Web Developer",
+        description: "Saya tertarik dengan dunia teknologi dan pemrograman.",
+        age: "15 Tahun",
+        hobby: "Coding",
+        dream: "Programmer",
+        skills: ["HTML", "CSS", "JavaScript"],
+        projects: ["Website Biodata", "Desain Website", "Project Sekolah"]
+    },
+
+    {
+        name: "Nama Lengkap 2",
+        photo: "img/testimg.jpg",
+        role: "Pelajar | Gamer",
+        description: "Saya menyukai dunia game dan teknologi.",
+        age: "15 Tahun",
+        hobby: "Gaming",
+        dream: "Game Developer",
+        skills: ["Gaming", "Editing", "Desain"],
+        projects: ["Project Game", "Video Editing", "Desain Grafis"]
+    },
+
+    {
+        name: "Nama Lengkap 3",
+        photo: "img/testimg.jpg",
+        role: "Pelajar | Designer",
+        description: "Saya senang membuat desain yang kreatif.",
+        age: "15 Tahun",
+        hobby: "Menggambar",
+        dream: "Designer",
+        skills: ["Canva", "Drawing", "Desain"],
+        projects: ["Poster Digital", "Desain Logo", "Desain Presentasi"]
+    },
+
+    {
+        name: "Nama Lengkap 4",
+        photo: "img/testimg.jpg",
+        role: "Pelajar",
+        description: "Saya senang belajar hal baru dan membaca.",
+        age: "15 Tahun",
+        hobby: "Membaca",
+        dream: "Dokter",
+        skills: ["Komunikasi", "Menulis", "Kerja Sama"],
+        projects: ["Tugas Sekolah", "Artikel", "Presentasi"]
+    },
+
+    {
+        name: "Nama Lengkap 5",
+        photo: "img/testimg.jpg",
+        role: "Pelajar",
+        description: "Saya menyukai olahraga dan kegiatan kreatif.",
+        age: "15 Tahun",
+        hobby: "Olahraga",
+        dream: "Pengusaha",
+        skills: ["Kerja Sama", "Kreativitas", "Komunikasi"],
+        projects: ["Project Kelompok", "Presentasi", "Kegiatan Sekolah"]
+    }
+];
+
+// MENAMPILKAN 5 ANGGOTA
+const memberList = document.getElementById("memberList");
+
+members.forEach((member, index) => {
+
+    memberList.innerHTML += `
+        <div class="card" onclick="openMember(${index})">
+
+            <img src="${member.photo}" class="profile" alt="Foto ${member.name}">
+
+            <h2>${member.name}</h2>
+
+            <p>${member.role}</p>
+
+            <span>Lihat Portfolio →</span>
+
+        </div>
+    `;
+
+});
+
+// MEMBUKA PORTFOLIO
+function openMember(index) {
+
+    const member = members[index];
+
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("detail").style.display = "block";
+
+    document.getElementById("detailPhoto").src = member.photo;
+    document.getElementById("detailName").textContent = member.name;
+    document.getElementById("detailRole").textContent = member.role;
+    document.getElementById("detailDescription").textContent = member.description;
+
+    document.getElementById("detailBio").innerHTML = `
+        <p>Nama: ${member.name}</p>
+        <p>Umur: ${member.age}</p>
+        <p>Hobi: ${member.hobby}</p>
+        <p>Cita-cita: ${member.dream}</p>
+    `;
+
+    document.getElementById("detailSkills").innerHTML =
+        member.skills.map(skill => `<p>• ${skill}</p>`).join("");
+
+    document.getElementById("detailProjects").innerHTML =
+        member.projects.map(project => `<p>• ${project}</p>`).join("");
+
+    window.scrollTo(0, 0);
+}
+
+// KEMBALI KE HOME
+function home() {
+
+    document.getElementById("homePage").style.display = "block";
+    document.getElementById("detail").style.display = "none";
+
+    window.scrollTo(0, 0);
+}
+
+</script>
+
+</body>
+</html>

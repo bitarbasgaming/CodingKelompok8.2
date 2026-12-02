@@ -1,0 +1,189 @@
+
+========================================
+       README - MYGROUP PORTFOLIO
+========================================
+
+1. DESKRIPSI WEBSITE
+
+MyGroup Portfolio adalah website biodata
+dan portofolio kelompok yang dibuat
+menggunakan HTML, CSS, dan JavaScript.
+
+Website ini memiliki 5 anggota kelompok.
+Setiap anggota mempunyai halaman portofolio
+sendiri yang dapat dibuka dengan mengeklik
+kartu anggota pada halaman utama.
+
+
+2. TEKNOLOGI YANG DIGUNAKAN
+
+- HTML
+  Digunakan untuk membuat struktur
+  dan isi website.
+
+- CSS
+  Digunakan untuk mengatur tampilan website,
+  seperti warna, ukuran, posisi, background,
+  border, dan animasi hover.
+
+- JavaScript
+  Digunakan untuk mengatur interaksi website,
+  menampilkan data anggota, membuka halaman
+  portofolio, dan tombol kembali.
+
+
+3. STRUKTUR FILE
+
+portfolio-kelompok/
+|
+|-- index.html
+|-- profile1.jpg
+|-- profile2.jpg
+|-- profile3.jpg
+|-- profile4.jpg
+|-- profile5.jpg
+|-- README.txt
+
+
+4. PENJELASAN FITUR WEBSITE
+
+A. HALAMAN UTAMA
+
+Halaman utama menampilkan 5 anggota
+kelompok dalam bentuk kartu biodata.
+
+Setiap kartu berisi:
+- Foto profil
+- Nama anggota
+- Pekerjaan atau status
+- Tombol Lihat Portfolio
+
+B. HALAMAN PORTOFOLIO
+
+Ketika salah satu anggota diklik,
+website akan menampilkan portofolio
+anggota tersebut.
+
+Informasi yang ditampilkan:
+- Foto profil
+- Nama lengkap
+- Deskripsi diri
+- Biodata
+- Umur
+- Hobi
+- Cita-cita
+- Keahlian
+- Hasil project
+
+C. TOMBOL KEMBALI
+
+Tombol kembali digunakan untuk
+kembali ke halaman utama dan memilih
+anggota kelompok lainnya.
+
+
+5. PENJELASAN BAGIAN SCRIPT
+
+A. HTML
+
+HTML berfungsi untuk membuat struktur
+website, seperti navbar, halaman utama,
+kartu anggota, halaman detail, dan footer.
+
+B. CSS
+
+CSS digunakan untuk mempercantik tampilan
+website dengan tema warna biru gelap.
+
+Beberapa fitur CSS:
+- Background gelap
+- Kartu biodata
+- Foto profil berbentuk lingkaran
+- Efek hover
+- Bayangan dan border
+- Tampilan responsif
+
+C. JAVASCRIPT
+
+JavaScript digunakan untuk membuat
+website menjadi interaktif.
+
+Beberapa fungsi JavaScript:
+
+- const members
+  Menyimpan data kelima anggota.
+
+- memberList
+  Menampilkan kartu anggota pada
+  halaman utama.
+
+- openMember(index)
+  Membuka portofolio anggota yang dipilih.
+
+- home()
+  Mengembalikan tampilan ke halaman utama.
+
+
+6. CARA MENGGANTI DATA ANGGOTA
+
+Untuk mengganti data anggota, buka file
+index.html menggunakan Visual Studio Code.
+
+Cari bagian:
+
+const members = [
+
+Kemudian ubah informasi berikut:
+- name = Nama anggota
+- photo = Nama file foto
+- role = Status atau pekerjaan
+- description = Deskripsi diri
+- age = Umur
+- hobby = Hobi
+- dream = Cita-cita
+- skills = Keahlian
+- projects = Hasil karya
+
+
+7. CARA MENAMBAHKAN FOTO
+
+Masukkan foto ke dalam folder yang sama
+dengan file index.html.
+
+Gunakan nama file berikut:
+
+profile1.jpg = Foto anggota 1
+profile2.jpg = Foto anggota 2
+profile3.jpg = Foto anggota 3
+profile4.jpg = Foto anggota 4
+profile5.jpg = Foto anggota 5
+
+Pastikan nama file sesuai dengan
+nama yang tertulis di JavaScript.
+
+
+8. CARA MENJALANKAN WEBSITE
+
+1. Buka folder portfolio-kelompok.
+2. Buka file index.html.
+3. Website akan terbuka melalui browser.
+4. Pilih salah satu anggota.
+5. Lihat halaman portofolio masing-masing.
+6. Klik tombol kembali untuk kembali
+   ke halaman utama.
+
+
+9. KESIMPULAN
+
+Website MyGroup Portfolio dibuat untuk
+memperkenalkan anggota kelompok beserta
+biodata dan hasil karya masing-masing.
+
+Melalui project ini, kita dapat mempelajari
+penggunaan HTML, CSS, dan JavaScript
+dalam membuat sebuah website interaktif.
+
+========================================
+          MYGROUP PORTFOLIO
+             © 2026
+========================================
