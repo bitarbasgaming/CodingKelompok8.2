@@ -74,11 +74,10 @@ Informasi yang ditampilkan:
 - Nama lengkap
 - Deskripsi diri
 - Biodata
+- Tempat/tanggal lahir
 - Umur
 - Hobi
 - Cita-cita
-- Keahlian
-- Hasil project
 
 C. BACKSOUND (MUSIK LATAR)
 
@@ -167,11 +166,10 @@ Kemudian ubah informasi berikut:
 - photo = Nama file foto
 - role = Status atau pekerjaan
 - description = Deskripsi diri
+- birth = Tempat/tanggal lahir
 - age = Umur
 - hobby = Hobi
 - dream = Cita-cita
-- skills = Keahlian
-- projects = Hasil karya
 
 
 7. CARA MENAMBAHKAN FOTO

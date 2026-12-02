@@ -263,22 +263,12 @@ footer {
         <p id="detailDescription"></p>
     </div>
 
-    <!-- Tiga kotak: Biodata, Keahlian, Portfolio -->
+    <!-- Satu kotak: Biodata -->
     <div class="detail-content">
 
         <div class="detail-card">
             <h2>Biodata</h2>
             <div id="detailBio"></div>
-        </div>
-
-        <div class="detail-card">
-            <h2>Keahlian</h2>
-            <div id="detailSkills"></div>
-        </div>
-
-        <div class="detail-card">
-            <h2>Portfolio</h2>
-            <div id="detailProjects"></div>
         </div>
 
     </div>
@@ -302,11 +292,10 @@ const members = [
         photo: "img/Anggota 1.jpg",
         role: "Pelajar",
         description: "Aku adalah seseorang yang suka mencoba hal baru dan terus belajar dari setiap pengalaman. Sejak dulu, aku menyukai pelajaran IPA karena memiliki cita-cita menjadi dokter atau pilot. Walaupun nilaiku sering kali pas-pasan, aku tetap menikmati pelajaran tersebut. Di bidang olahraga, aku memiliki hobi bermain badminton. Aku pernah meraih juara 1 dalam lomba badminton Class Meeting, meskipun belum berhasil memenangkan O2SN badminton. Dari situ, aku belajar bahwa tidak semua hal harus berakhir dengan kemenangan. Selain itu, aku juga pernah memberanikan diri menjadi calon Ketua Umum nomor urut 1 dan mendapatkan posisi sebagai bendahara sesuai dengan yang aku inginkan. Pengalaman ini mengajarkanku tentang tanggung jawab, keberanian, dan organisasi. Bagiku, setiap pengalaman, baik keberhasilan maupun kegagalan, adalah bagian dari proses untuk menjadi pribadi yang lebih baik.",
+        birth: "Kota, DD-MM-YYYY",
         age: "13 Tahun",
         hobby: "Badminton",
-        dream: "Programmer",
-        skills: ["HTML", "CSS", "JavaScript"],
-        projects: ["Website Biodata", "Desain Website", "Project Sekolah"]
+        dream: "Programmer"
     },
 
     {
@@ -314,11 +303,10 @@ const members = [
         photo: "img/Anggota 2.jpg",
         role: "Pelajar | Gamer",
         description: "Saya menyukai dunia game dan teknologi.",
+        birth: "Kota, DD-MM-YYYY",
         age: "15 Tahun",
         hobby: "Gaming",
-        dream: "Game Developer",
-        skills: ["Gaming", "Editing", "Desain"],
-        projects: ["Project Game", "Video Editing", "Desain Grafis"]
+        dream: "Game Developer"
     },
 
     {
@@ -326,11 +314,10 @@ const members = [
         photo: "img/Anggota 3.jpg",
         role: "Pelajar | Designer",
         description: "Saya senang membuat desain yang kreatif.",
+        birth: "Kota, DD-MM-YYYY",
         age: "15 Tahun",
         hobby: "Menggambar",
-        dream: "Designer",
-        skills: ["Canva", "Drawing", "Desain"],
-        projects: ["Poster Digital", "Desain Logo", "Desain Presentasi"]
+        dream: "Designer"
     },
 
     {
@@ -338,23 +325,21 @@ const members = [
         photo: "img/Anggota 4.jpg",
         role: "Pelajar",
         description: "Saya senang belajar hal baru dan membaca.",
+        birth: "Kota, DD-MM-YYYY",
         age: "15 Tahun",
         hobby: "Membaca",
-        dream: "Dokter",
-        skills: ["Komunikasi", "Menulis", "Kerja Sama"],
-        projects: ["Tugas Sekolah", "Artikel", "Presentasi"]
+        dream: "Dokter"
     },
 
     {
         name: "Nama Lengkap 5",
-        photo: "img/testimg.jpg",
+        photo: "img/Anggota 5.jpg",
         role: "Pelajar",
         description: "Saya menyukai olahraga dan kegiatan kreatif.",
+        birth: "Kota, DD-MM-YYYY",
         age: "15 Tahun",
         hobby: "Olahraga",
-        dream: "Pengusaha",
-        skills: ["Kerja Sama", "Kreativitas", "Komunikasi"],
-        projects: ["Project Kelompok", "Presentasi", "Kegiatan Sekolah"]
+        dream: "Pengusaha"
     }
 ];
 
@@ -399,16 +384,11 @@ function openMember(index) {
 
     document.getElementById("detailBio").innerHTML = `
         <p>Nama: ${member.name}</p>
+        <p>Tempat/Tanggal Lahir: ${member.birth}</p>
         <p>Umur: ${member.age}</p>
         <p>Hobi: ${member.hobby}</p>
         <p>Cita-cita: ${member.dream}</p>
     `;
-
-    document.getElementById("detailSkills").innerHTML =
-        member.skills.map(skill => `<p>• ${skill}</p>`).join("");
-
-    document.getElementById("detailProjects").innerHTML =
-        member.projects.map(project => `<p>• ${project}</p>`).join("");
 
     // Pindah ke bagian paling atas halaman
     window.scrollTo(0, 0);
