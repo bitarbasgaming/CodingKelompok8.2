@@ -51,6 +51,12 @@ A. HALAMAN UTAMA
 Halaman utama menampilkan 5 anggota
 kelompok dalam bentuk kartu biodata.
 
+Susunan kartu: baris atas 3 anggota,
+baris bawah 2 anggota di tengah. Susunan
+ini memakai CSS flex (flex-wrap dan
+justify-content: center). Di layar HP
+kartu menjadi 1 per baris.
+
 Setiap kartu berisi:
 - Foto profil
 - Nama anggota

@@ -64,16 +64,23 @@ nav a {
     margin-bottom: 10px;
 }
 
-/* Wadah kartu: grid membuat kartu tersusun rapi dan menyesuaikan lebar layar */
+/* Wadah kartu: flex + wrap = kartu turun ke baris baru kalau tidak muat.
+   justify-content: center = kartu di baris bawah (2 orang) berada di tengah.
+   Hasilnya: baris atas 3 orang, baris bawah 2 orang di tengah. */
 .container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 25px;
-    padding: 30px 8% 70px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 5% 70px;
 }
 
-/* Kartu biodata tiap anggota */
+/* Kartu biodata tiap anggota.
+   width: 3 kartu per baris (100% dikurangi 2 jarak gap, dibagi 3) */
 .card {
+    width: calc((100% - 50px) / 3);
     background: #1e293b;
     padding: 25px;
     border-radius: 15px;
@@ -199,6 +206,11 @@ footer {
 
     .container {
         padding: 25px 5%;
+    }
+
+    /* Di HP kartu dibuat 1 per baris (lebar penuh) */
+    .card {
+        width: 100%;
     }
 }
 </style>
